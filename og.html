@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>og.png preview — Richit Bhat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&family=Geist:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Geist Mono', monospace;
+    }
+
+    .hint {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      color: #666;
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .card {
+      width: 1200px;
+      height: 630px;
+      background: #0e0e0e;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 72px 80px;
+      flex-shrink: 0;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .grid-lines::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .accent-bar {
+      position: absolute;
+      top: 0;
+      left: 80px;
+      right: 80px;
+      height: 2px;
+      background: #c8ff00;
+      opacity: 0.9;
+    }
+
+    .glow {
+      position: absolute;
+      top: -180px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(200,255,0,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .top {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      font-family: 'Geist Mono', monospace;
+      font-size: 13px;
+      font-weight: 400;
+      color: #c8ff00;
+      letter-spacing: 0.14em;
+      margin-bottom: 28px;
+      opacity: 0.85;
+    }
+
+    .name {
+      font-family: 'Geist', sans-serif;
+      font-size: 96px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: #e8e8e8;
+    }
+
+    .name .dim {
+      color: #333;
+    }
+
+    .middle {
+      position: relative;
+      z-index: 1;
+    }
+
+    .subtitle {
+      font-family: 'Geist Mono', monospace;
+      font-size: 15px;
+      font-weight: 400;
+      color: #555;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+    }
+
+    .subtitle strong {
+      color: #888;
+      font-weight: 400;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border: 1px solid #222;
+      border-radius: 2px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.08em;
+    }
+
+    .domain {
+      font-family: 'Geist Mono', monospace;
+      font-size: 14px;
+      font-weight: 400;
+      color: #c8ff00;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="hint">screenshot the card below at exactly 1200×630px — hide this bar first</p>
+
+  <div class="card">
+    <div class="accent-bar"></div>
+    <div class="grid-lines"></div>
+    <div class="glow"></div>
+
+    <div class="top">
+      <p class="tag">// richit.me</p>
+      <h1 class="name">Richit<br><span class="dim">Bhat</span></h1>
+    </div>
+
+    <div class="middle">
+      <p class="subtitle">
+        <strong>Student Developer</strong> &nbsp;&middot;&nbsp; Hackclubber &nbsp;&middot;&nbsp; Jammu, India<br>
+        Building hardware, software, and whatever falls in between.
+      </p>
+    </div>
+
+    <div class="bottom">
+      <div class="pills">
+        <span class="pill">github</span>
+        <span class="pill">instagram</span>
+        <span class="pill">hack club</span>
+      </div>
+      <span class="domain">richit.me</span>
+    </div>
+  </div>
+
+</body>
+</html>
