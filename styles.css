@@ -111,12 +111,14 @@ nav {
   border-radius: 2px;
   color: var(--muted);
   cursor: pointer;
-  padding: 0.3rem 0.5rem;
+  padding: 0.4rem 0.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: border-color 0.2s, color 0.2s;
-  line-height: 0;
+  min-width: 32px;
+  min-height: 32px;
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
@@ -124,10 +126,13 @@ nav {
   color: var(--accent);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.theme-toggle span {
   width: 14px;
   height: 14px;
   display: block;
+  font-size: 14px;
+  line-height: 1;
 }
 
 /* default (light): show moon to switch to dark */
