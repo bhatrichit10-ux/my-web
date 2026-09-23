@@ -1,0 +1,119 @@
+      pointer-events: none;
+    }
+
+    .top {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      font-family: 'Geist Mono', monospace;
+      font-size: 13px;
+      font-weight: 400;
+      color: #c8ff00;
+      letter-spacing: 0.14em;
+      margin-bottom: 28px;
+      opacity: 0.85;
+    }
+
+    .name {
+      font-family: 'Geist', sans-serif;
+      font-size: 96px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      color: #e8e8e8;
+    }
+
+    .name .dim {
+      color: #333;
+    }
+
+    .middle {
+      position: relative;
+      z-index: 1;
+    }
+
+    .subtitle {
+      font-family: 'Geist Mono', monospace;
+      font-size: 15px;
+      font-weight: 400;
+      color: #555;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+    }
+
+    .subtitle strong {
+      color: #888;
+      font-weight: 400;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pills {
+      display: flex;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border: 1px solid #222;
+      border-radius: 2px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.08em;
+    }
+
+    .domain {
+      font-family: 'Geist Mono', monospace;
+      font-size: 14px;
+      font-weight: 400;
+      color: #c8ff00;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="hint">screenshot the card below at exactly 1200×630px, hide this bar first</p>
+
+  <div class="card">
+    <div class="accent-bar"></div>
+    <div class="grid-lines"></div>
+    <div class="glow"></div>
+
+    <div class="top">
+      <p class="tag">// richit.me</p>
+      <h1 class="name">Richit<br><span class="dim">Bhat</span></h1>
+    </div>
+
+    <div class="middle">
+      <p class="subtitle">
+        <strong>Student Developer</strong> &nbsp;&middot;&nbsp; ~~Hackclubber~~ guy &nbsp;&middot;&nbsp; Jammu, India<br>
+        Building hardware, software, and whatever falls in between.
+      </p>
+    </div>
+
+    <div class="bottom">
+      <div class="pills">
+        <span class="pill">github</span>
+        <span class="pill">instagram</span>
+        <span class="pill">~~hack club~~ some club</span>
+      </div>
+      <span class="domain">richit.me</span>
+    </div>
+  </div>
+
+</body>
+</html>
