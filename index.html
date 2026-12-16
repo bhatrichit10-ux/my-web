@@ -4,25 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Richit Bhat &middot; Student Developer &amp; Hackclubber from Jammu, India</title>
-  <meta name="description" content="Richit Bhat is a student developer, hardware builder, and Hackclubber from Jammu, India. Club leader at DebugCrew. Building open-source tools in JavaScript, C++, and Python.">
-  <meta name="keywords" content="Richit Bhat, bhatrichit10-ux, DebugCrew, Hack Club, Jammu developer, student developer, KVS RSBVP, STFE, India, GitHub, open source">
+  <title>Richit Bhat &middot; Student Developer &amp; Hardware Builder</title>
+  <meta name="description" content="Richit Bhat is a student developer and hardware builder from Jammu, India. Explore Android apps, hardware projects, and open-source tools.">
   <meta name="author" content="Richit Bhat">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://richit.me/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://richit.me/">
-  <meta property="og:title" content="Richit Bhat &middot; Student Developer &amp; Hackclubber">
-  <meta property="og:description" content="Building things, hardware, software, and whatever falls in between. Club leader at DebugCrew. Jammu, India.">
+  <meta property="og:title" content="Richit Bhat &middot; Student Developer &amp; Hardware Builder">
+  <meta property="og:description" content="Android apps, hardware projects, and open-source tools by Richit Bhat, a student developer from Jammu, India.">
   <meta property="og:image" content="https://richit.me/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Richit Bhat">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Richit Bhat &middot; Student Developer &amp; Hackclubber">
-  <meta name="twitter:description" content="Building things, hardware, software, and whatever falls in between. Club leader at DebugCrew. Jammu, India.">
+  <meta name="twitter:title" content="Richit Bhat &middot; Student Developer &amp; Hardware Builder">
+  <meta name="twitter:description" content="Android apps, hardware projects, and open-source tools by Richit Bhat, a student developer from Jammu, India.">
   <meta name="twitter:image" content="https://richit.me/og.png">
   <meta name="twitter:image:alt" content="Richit Bhat">
   
@@ -35,10 +34,10 @@
     "sameAs": [
       "https://github.com/bhatrichit10-ux",
       "https://instagram.com/voidsyncx",
-      "https://debugcrew.tech"
+      "https://www.linkedin.com/in/richitb/"
     ],
     "jobTitle": "Student Developer",
-    "description": "Student developer, hardware builder, and Hackclubber from Jammu, India. Club leader at DebugCrew.",
+    "description": "Student developer and hardware builder from Jammu, India.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Jammu",
@@ -52,10 +51,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    (function(){
-      var t = localStorage.getItem('theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', t);
+    (() => {
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem('theme');
+      } catch {
+        // The system theme still works when storage is unavailable.
+      }
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme;
+      document.documentElement.dataset.theme = theme;
     })();
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="c606b4c5-6d2c-4d73-9353-fa0f45f7fd1d"></script>
@@ -64,46 +69,90 @@
 
   <a href="#main-content" class="skip-link">skip to main content</a>
 
-  <nav aria-label="Site navigation">
-    <span class="nav-logo">richit bhat</span>
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-      <span class="icon-sun" aria-hidden="true">☀︎</span>
-      <span class="icon-moon" aria-hidden="true">☽</span>
-    </button>
-  </nav>
+  <header class="site-header">
+    <div class="site-bar">
+      <a class="nav-logo" href="#main-content">Richit Bhat</a>
+      <nav class="site-nav" aria-label="Site navigation">
+        <a href="#projects">Projects</a>
+        <a href="#community">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" hidden>
+        <span class="icon-sun" aria-hidden="true">☀︎</span>
+        <span class="icon-moon" aria-hidden="true">☽</span>
+      </button>
+    </div>
+  </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
 
     <header class="hero">
-      <p class="hero-tag" aria-hidden="true">// portfolio</p>
-      <h1>Richit<br><span>Bhat</span><span class="cursor-blink" aria-hidden="true"></span></h1>
-      <p class="hero-sub">Student Developer &middot; Hackclubber &middot; Jammu, India</p>
+      <h1>Richit <span>Bhat</span></h1>
+      <p class="hero-sub">Student developer &middot; Jammu, India</p>
       <p class="hero-bio">
-        Building things, hardware, software, and whatever falls in between.
-        Curious about how stuff works and obsessed with making it work better.
-        Currently leading <a href="https://debugcrew.tech" target="_blank" rel="noopener noreferrer" class="bio-link">DebugCrew</a>,
-        a student-run tech club, and shipping open-source projects on GitHub.
+        I build Android apps, custom hardware, and tools for the terminal.
+        I also led <a href="#debugcrew" class="bio-link">DebugCrew</a>, a student-run tech club in Jammu.
       </p>
       <nav class="hero-links" aria-label="Social links">
         <a href="https://github.com/bhatrichit10-ux" target="_blank" rel="noopener noreferrer" class="link-pill" aria-label="GitHub profile">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          github
+          GitHub
         </a>
         <a href="https://instagram.com/voidsyncx" target="_blank" rel="noopener noreferrer" class="link-pill" aria-label="Instagram profile @voidsyncx">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          instagram
+          Instagram
         </a>
-        <a href="https://debugcrew.tech" target="_blank" rel="noopener noreferrer" class="link-pill" aria-label="DebugCrew, Hack Club chapter">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          hack club
+        <a href="https://www.linkedin.com/in/richitb/" target="_blank" rel="noopener noreferrer" class="link-pill">
+          LinkedIn
         </a>
       </nav>
     </header>
 
     <section id="projects" aria-labelledby="projects-heading">
-      <h2 class="section-label" id="projects-heading">projects</h2>
-      <div class="projects-grid" id="projects-list" role="list" aria-live="polite" aria-label="GitHub projects">
-        <div class="loading-row" role="status">fetching repos...</div>
+      <h2 class="section-label" id="projects-heading">Featured projects</h2>
+      <div class="projects-grid" id="projects-list">
+        <article class="project-card">
+          <div class="project-heading">
+            <h3>JSIP</h3>
+            <p class="project-type">Android</p>
+          </div>
+          <p class="proj-desc">An open-source Android SIP client for supported JioFiber and AirFiber voice lines, with a dialer, call history, and a local automation API.</p>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/bhatrichit10-ux/jsip" aria-label="JSIP source on GitHub">Source code</a>
+            <a class="proj-link" href="https://github.com/bhatrichit10-ux/jsip/releases">Download APK</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-heading">
+            <h3>AgroAssist</h3>
+            <p class="project-type">Machine learning</p>
+          </div>
+          <p class="proj-desc">A plant-health prototype that uses a Keras model to identify crop diseases from leaf photos. I took the project to the KVS RSBVP national exhibition.</p>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/bhatrichit10-ux/AgroAssist" aria-label="AgroAssist source on GitHub">Source code</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-heading">
+            <h3>Archpad</h3>
+            <p class="project-type">Hardware</p>
+          </div>
+          <p class="proj-desc">A six-key macropad with a custom KiCad PCB, a 3D-printed case, an OLED display, and CircuitPython firmware running on a XIAO RP2040.</p>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/bhatrichit10-ux/archpad" aria-label="Archpad source on GitHub">Source code</a>
+            <a class="proj-link" href="https://github.com/bhatrichit10-ux/archpad#building">See the finished build</a>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-heading">
+            <h3>RichPass</h3>
+            <p class="project-type">CLI</p>
+          </div>
+          <p class="proj-desc">A keyboard-first password manager for the terminal. It runs locally and encrypts stored passwords with a master password.</p>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/bhatrichit10-ux/richpass" aria-label="RichPass source on GitHub">Source code</a>
+          </div>
+        </article>
       </div>
       <div class="section-footer">
         <a href="https://github.com/bhatrichit10-ux?tab=repositories" target="_blank" rel="noopener noreferrer" class="view-all-link">view all repositories &rarr;</a>
@@ -114,18 +163,13 @@
       <h2 class="section-label" id="community-heading">community &amp; experience</h2>
       <p class="section-intro">Competitions, clubs, and programs I've been part of, from regional science fairs to national entrepreneurship programs.</p>
       <ol class="exp-list">
-        <li class="exp-row">
+        <li class="exp-row" id="debugcrew">
           <div class="exp-left">
-            <h3 class="exp-title">Club Leader <span class="exp-at">@ DebugCrew</span></h3>
+            <h3 class="exp-title">DebugCrew <span class="exp-at">Former club lead</span></h3>
             <p class="exp-sub">
-              Founded and lead DebugCrew, a Hack Club chapter in Jammu. Running workshops, building projects,
-              and creating a space for students to explore technology.
-              <a href="https://debugcrew.tech" target="_blank" rel="noopener noreferrer" class="exp-link">debugcrew.tech &nearr;</a>
+              I led DebugCrew, a student-run Hack Club chapter in Jammu. We ran workshops and built projects together before the club disbanded.
             </p>
-          </div>
-          <div class="exp-right">
-            <span class="badge badge-active">active</span>
-            <time class="exp-date" datetime="2025">2025 &ndash; present</time>
+            <a href="https://github.com/bhatrichit10-ux/debugcrew" class="exp-link">DebugCrew on GitHub</a>
           </div>
         </li>
         <li class="exp-row">
@@ -140,7 +184,7 @@
         <li class="exp-row">
           <div class="exp-left">
             <h3 class="exp-title">KVS RSBVP National <span class="exp-at">2025–2026</span></h3>
-            <p class="exp-sub">Represented at the national stage of the KVS Rolling Shield competition.</p>
+            <p class="exp-sub">Presented a project at the national exhibition.</p>
           </div>
           <div class="exp-right">
             <time class="exp-date" datetime="2025">2025–26</time>
@@ -212,8 +256,8 @@
           <p class="about-val">hardware, CLI tools, open source</p>
         </div>
         <div class="about-item">
-          <p class="about-key">currently</p>
-          <p class="about-val">leading DebugCrew</p>
+          <p class="about-key">contact</p>
+          <p class="about-val"><a href="https://www.linkedin.com/in/richitb/" class="bio-link">Connect on LinkedIn</a></p>
         </div>
       </div>
     </section>
@@ -222,7 +266,7 @@
 
   <footer>
     <span>richit bhat</span>
-    <span>&copy; <span id="year"></span></span>
+    <span>&copy; <span id="year">2026</span></span>
   </footer>
 
   <script src="script.js"></script>
