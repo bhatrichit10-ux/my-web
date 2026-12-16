@@ -1,0 +1,94 @@
+name: Website preview
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stage the static website
+        run: |
+          mkdir -p preview/site preview/screenshots
+          cp index.html styles.css script.js og.png preview/site/
+
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/website-preview" --no-save --package-lock=false playwright@1.56.1
+          "$RUNNER_TEMP/website-preview/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Capture desktop and mobile previews
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory preview/site &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --show-error --retry 5 --retry-connrefused --max-time 3 http://127.0.0.1:4173/ >/dev/null
+
+          node --input-type=commonjs <<'NODE'
+          const { chromium } = require(process.env.RUNNER_TEMP + '/website-preview/node_modules/playwright');
+
+          async function capture() {
+            const browser = await chromium.launch();
+            try {
+              const viewports = [
+                { name: 'desktop', viewport: { width: 1440, height: 1000 } },
+                { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }
+              ];
+              for (const { name, ...options } of viewports) {
+                const page = await browser.newPage({ colorScheme: 'light', reducedMotion: 'reduce', ...options });
+                // Keep CI screenshots independent of analytics, fonts, and live GitHub data.
+                await page.route('**/*', route => {
+                  const url = new URL(route.request().url());
+                  return url.origin === 'http://127.0.0.1:4173' ? route.continue() : route.abort();
+                });
+                const response = await page.goto('http://127.0.0.1:4173/');
+                if (!response?.ok()) throw new Error('The preview homepage did not load');
+                await page.locator('#projects-list article').first().waitFor();
+                await page.screenshot({ path: 'preview/screenshots/' + name + '.png', fullPage: true });
+                await page.close();
+              }
+            } finally {
+              await browser.close();
+            }
+          }
+
+          capture().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
+
+      - name: Upload the website and screenshots
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-preview
+          path: preview/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Write the preview link
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          {
+            echo '### Website preview'
+            printf '[Download website and screenshots](%s)\n\n' "$ARTIFACT_URL"
+            echo 'Open screenshots/desktop.png or screenshots/mobile.png.'
+            echo 'For an interactive preview, extract the ZIP and run `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` from the extracted folder, then open http://127.0.0.1:8000.'
+          } >> "$GITHUB_STEP_SUMMARY"
